@@ -1,0 +1,45 @@
+:root{
+    --text-col: #444888;
+    --border-col: black;
+    --header-bg-col: rgb(64, 177, 192);
+    --background-col-1: beige;
+    --background-col-2: rgb(187, 128, 39);
+
+
+}
+
+header{ 
+    border-style: solid;
+    padding: 0.5em;
+    background-color: var(--header-bg-col);
+
+    display: flex;
+    /* justify-content: space-around; */
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: row;
+}
+
+header div{
+    padding: 10px;
+    color:green;
+}
+
+#sitename {
+    font-size: 1cm;
+    color:blue;
+    margin-right: auto;
+}
+
+
+body{
+    display: grid;
+}
+
+main{
+  
+}
+
+footer{
+    color: green;
+}
