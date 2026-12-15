@@ -72,6 +72,7 @@ nav{
 main{
     /* margin: 10px; */
     /* padding: 10px; */
+    background-color: var(--background-col-1);
     display: grid;
     grid-template-columns: 1fr 1fr ;
     grid-template-rows: 150px 1fr 1fr auto;
@@ -81,33 +82,79 @@ main{
     "mainText testimonials"
     "footer footer"
     ;
+    /* this makes pushes the footer to the bottom; ensures the main element
+    always takes up at least the height of the viewport, but min-height gives
+    it room to expand further downwards if needed */
     min-height: 100vh;
     
     /* temporary border */
     border: solid;
 }
- 
+.mainText{
+    /* This is necessary for the anim_sale absolute positioning to work relative
+    to the containing, parent element, .mainText */
+    position: relative;
+}
+.mainText h1{
+    padding: 10px;
+}
+.mainText h2{
+    margin: 10px;;
+}
+.mainText p{
+    font-size: 18px;
+    margin: 10px;
+}
 article.mainText{
     grid-area: mainText;
+    color: var(--text-col);
     /* temporary border */
     border: dashed;
+    overflow: hidden q;
 }
 .pictures{
     grid-area: pictures;
-    animation: blowup 1s ease-in-out infinite alternate;
-}
-@keyframes blowup{
     
 }
 .testimonials{
     grid-area: testimonials;
-    background: rgb(175, 139, 71);
 }
 .anim_sale{
-    color: red;
+    display: grid;
+    align-items: center;
+    text-align: center;
+ 
+    /* This is necessary for the anim_sale absolute positioning to work relative
+    to the containing, parent element, .mainText */
+    position: absolute;
+    right: 50px; 
+    bottom: 100px;
+
+    width: 200px;
+    height: 40px;
+    /* transform: translateX(100px); */
+
+    border: solid;
 }
+.anim_sale:hover{
+    color: red;
+    animation-name: blowup;
+    animation-duration: 1s;
+    
+
+}
+@keyframes blowup{
+    0%{
+        rotation: 0deg;
+    }
+    100%{
+        rotation: 360deg;
+    }
+}
+
 #footer{
     grid-area: footer;
+    text-align: end;
     font-size: 10pt;
     padding: 10px;
 }
