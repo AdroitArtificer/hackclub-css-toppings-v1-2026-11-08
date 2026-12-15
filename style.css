@@ -1,9 +1,11 @@
 *{
+    /* removes default padding and margin */
     margin: 0;
     padding: 0;
 }
 
 :root{
+    /* Create color variables that can be referred to  */
     --text-col: #444888;
     --border-col: black;
     --header-bg-col: rgb(64, 177, 192);
@@ -18,20 +20,23 @@
     src: url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap')
 }
 
-header{ 
+nav{ 
+    /* Nav bar on top */
+    grid-area: nav;
     border-style: solid;
-    /* padding: 0.5em; */
     background-color: var(--header-bg-col);
 
     display: flex;
-    /* justify-content: space-around; */
+    /* aligns items along the "cross axis" (vert. axis in this case" */
     align-items: center;
+    
+    /* aligns items along the "flex axis" (hoz. axis in this case" */
     justify-content: flex-end;
     flex-direction: row;
 }
 
 
-.left-aligned-header{
+.left-aligned-nav{
     margin: 0.5em;
     display: grid;
     grid-template-columns: 1fr;
@@ -40,7 +45,6 @@ header{
     "sitename"
     "slogan";
     
-    /* color: red; */
     /* this "pushes" this singular flex item to the left */
     margin-right: auto;
 }
@@ -58,21 +62,52 @@ header{
     grid-area: slogan;
 }
 
-.right-aligned-header{ 
+.right-aligned-nav{ 
     border-style: solid;
     border-width: 2px;
     margin:10px;
     padding: 10px;
 }
 
-body{
-    display: grid;
-}
-
 main{
-  color: var(--text-col);
+    /* margin: 10px; */
+    /* padding: 10px; */
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    grid-template-rows: 150px 1fr 1fr auto;
+    grid-template-areas: 
+    "nav nav"
+    "mainText pictures"
+    "mainText testimonials"
+    "footer footer"
+    ;
+    min-height: 100vh;
+    
+    /* temporary border */
+    border: solid;
 }
-
-footer{
-    color: green;
+ 
+article.mainText{
+    grid-area: mainText;
+    /* temporary border */
+    border: dashed;
+}
+.pictures{
+    grid-area: pictures;
+    animation: blowup 1s ease-in-out infinite alternate;
+}
+@keyframes blowup{
+    
+}
+.testimonials{
+    grid-area: testimonials;
+    background: rgb(175, 139, 71);
+}
+.anim_sale{
+    color: red;
+}
+#footer{
+    grid-area: footer;
+    font-size: 10pt;
+    padding: 10px;
 }
