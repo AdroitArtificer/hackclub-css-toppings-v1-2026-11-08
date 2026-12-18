@@ -88,8 +88,21 @@ main{
     it room to expand further downwards if needed */
     min-height: 100vh;
     
-    /* temporary border */
-    border: solid;
+    font-size: 1.75rem;
+    @media (width <= 70rem){
+        font-size: 1.5rem;
+        grid-template-columns: auto;
+        grid-template-rows: 150px auto auto auto auto;
+        grid-template-areas:
+        "nav"
+        "mainText"
+        "testimonials"
+        "pictures"
+        "footer";
+
+        /* Temp rule for testing*/
+        color: green !important;
+    }
 }
 .mainText{
     /* This is necessary for the anim_sale absolute positioning to work relative
@@ -103,8 +116,8 @@ main{
     margin: 10px;;
 }
 .mainText p{
-    font-size: 1.5rem;
-    margin: 0.625rem;
+    /* font-size: 1.5rem; */
+    margin: 1rem;
 }
 article.mainText{
     grid-area: mainText;
@@ -211,7 +224,7 @@ article.mainText{
 .testimonials{
     display:flex;
     flex-direction: column;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
 }
 .testimonials div {
     /* color: red; */
