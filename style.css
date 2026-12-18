@@ -8,23 +8,22 @@
     /* Create color variables that can be referred to  */
     --text-col: #444888;
     --border-col: black;
-    --header-bg-col: rgb(64, 177, 192);
+    --header-col: rgb(64, 177, 192);
     --background-col-1: beige;
-    --background-col-2: rgb(187, 128, 39);
-
-
+    --background-col-2: rgb(231, 202, 158);
+    
+    
 }
-
-@font-face{
-    font-family:"Bree Serif";
-    src: url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap')
+body{
+    /* this affects the default font size, but not the browser root font size */
+    font-size: 1.2rem;
+    
 }
-
 nav{ 
     /* Nav bar on top */
     grid-area: nav;
     border-style: solid;
-    background-color: var(--header-bg-col);
+    background-color: var(--header-col);
 
     display: flex;
     /* aligns items along the "cross axis" (vert. axis in this case" */
@@ -52,13 +51,14 @@ nav{
     font-family: "Bree Serif", sans-serif;
     font-weight: 400;
     font-style: normal;
-    font-size: 1cm;
+    font-size: 3rem;
     grid-area: sitename;
 }
 
 #slogan{
     font-style: italic;
     font-family: sans-serif;
+    font-size: 1rem;
     grid-area: slogan;
 }
 
@@ -67,15 +67,16 @@ nav{
     border-width: 2px;
     margin:10px;
     padding: 10px;
+    font-size: 1.2rem;
 }
 
 main{
     /* margin: 10px; */
     /* padding: 10px; */
-    background-color: var(--background-col-1);
+    background-image: linear-gradient(72deg, var(--background-col-1), var(--background-col-2));
     display: grid;
     grid-template-columns: 1fr 1fr ;
-    grid-template-rows: 150px 1fr 1fr auto;
+    grid-template-rows: 150px auto 1fr auto;
     grid-template-areas: 
     "nav nav"
     "mainText pictures"
@@ -102,15 +103,15 @@ main{
     margin: 10px;;
 }
 .mainText p{
-    font-size: 18px;
-    margin: 10px;
+    font-size: 1.5rem;
+    margin: 0.625rem;
 }
 article.mainText{
     grid-area: mainText;
     color: var(--text-col);
     /* temporary border */
-    border: dashed;
-    overflow: hidden q;
+    /* border: dashed; */
+    overflow: hidden;
 }
 .pictures{
     grid-area: pictures;
@@ -123,6 +124,7 @@ article.mainText{
     display: grid;
     align-items: center;
     text-align: center;
+    font-size: 1.2rem;
  
     /* This is necessary for the anim_sale absolute positioning to work relative
     to the containing, parent element, .mainText */
@@ -130,31 +132,88 @@ article.mainText{
     right: 50px; 
     bottom: 100px;
 
-    width: 200px;
+    width: 250px;
     height: 40px;
+    border-radius: 20px;
     /* transform: translateX(100px); */
 
     border: solid;
+    animation-name: none;
+    
 }
 .anim_sale:hover{
-    color: red;
     animation-name: blowup;
     animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease;
+    /* animation-play-state: paused; */
+    animation-play-state: running;
+    color: white;
+    background-color: var(--header-col);
     
 
 }
 @keyframes blowup{
     0%{
-        rotation: 0deg;
+        transform: rotate(0deg);
+        scale: 1;
+    }
+25%{
+        transform: rotate(15deg);
+    }
+    50%{
+        /* transform: rotate (0deg); */
+    }
+    75%{
+        transform: rotate(-15deg);
     }
     100%{
-        rotation: 360deg;
+        /* transform: rotate(0deg); */
+        scale: 1.2;
     }
 }
+.pictures{
+    position: relative;
+}
+.pictures img{
+    /* width: 500px; */
+    /* position: absolute; */
+    /* padding: 10px; */
 
+    /* This code from w3schools (https://www.w3schools.com/css/css3_image_center.asp)
+    centers the image; forces it to fit in the container; forces it to scale 
+    nicely; and rotates it into landscape mode  */
+    transform: rotate(270deg);
+    width: 60%;
+    object-fit: scale-down;
+    
+    display: block;
+    /* margin: auto; */
+    margin-inline: auto;
+}
+.imgAttrib{
+    
+    text-align: end;
+    font-size: 1rem;;
+    margin: 3px;
+}
+.imgDescr{
+    color: var(--text-col);
+    margin: 6px;
+}
 #footer{
     grid-area: footer;
     text-align: end;
-    font-size: 10pt;
+    font-size: 1rem;
     padding: 10px;
+}
+.testimonials{
+    display:flex;
+    flex-direction: column;
+    font-size: 1.5rem;
+}
+.testimonials div {
+    /* color: red; */
+    margin: 20px;
 }
