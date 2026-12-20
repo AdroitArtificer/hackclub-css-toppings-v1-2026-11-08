@@ -6,7 +6,7 @@
 
 :root{
     /* Create color variables that can be referred to  */
-    --text-col: #444888;
+    --text-col: #272b6b;
     --border-col: black;
     --header-col: rgb(64, 177, 192);
     --background-col-1: beige;
@@ -23,6 +23,7 @@ nav{
     /* Nav bar on top */
     grid-area: nav;
     border-style: solid;
+    border-width: 0 0 5px 0 ;
     background-color: var(--header-col);
 
     display: flex;
@@ -36,7 +37,7 @@ nav{
 
 
 .left-aligned-nav{
-    margin: 0.5em;
+    margin: 0.75rem;
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
@@ -58,16 +59,16 @@ nav{
 #slogan{
     font-style: italic;
     font-family: sans-serif;
-    font-size: 1rem;
+    font-size: 1.2rem;
     grid-area: slogan;
 }
 
 .right-aligned-nav{ 
     border-style: solid;
-    border-width: 2px;
+    border-width: 4px;
     margin:10px;
     padding: 10px;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
 }
 
 main{
@@ -75,7 +76,7 @@ main{
     /* padding: 10px; */
     background-image: linear-gradient(72deg, var(--background-col-1), var(--background-col-2));
     display: grid;
-    grid-template-columns: 1fr 1fr ;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: 150px auto 1fr auto;
     grid-template-areas: 
     "nav nav"
@@ -101,24 +102,31 @@ main{
         "footer";
 
         /* Temp rule for testing*/
-        color: green !important;
+        /* color: green !important; */
     }
 }
 .mainText{
     /* This is necessary for the anim_sale absolute positioning to work relative
     to the containing, parent element, .mainText */
     position: relative;
+    padding: 1rem;
 }
+/* This one selects all the immediate children of the elements part of the 
+.mainText class; this gives each individual div the same padding of 1rem */
+.mainText > *{
+    padding: 1rem;
+}
+/* 
 .mainText h1{
     padding: 10px;
 }
 .mainText h2{
-    margin: 10px;;
+    margin: 10px;
 }
 .mainText p{
-    /* font-size: 1.5rem; */
+    font-size: 1.5rem;
     margin: 1rem;
-}
+} */
 article.mainText{
     grid-area: mainText;
     color: var(--text-col);
@@ -128,23 +136,34 @@ article.mainText{
 }
 .pictures{
     grid-area: pictures;
+    padding: 1rem;
     
 }
 .testimonials{
     grid-area: testimonials;
+    z-index:1;
+    margin: 2rem;
+    display:flex;
+    flex-direction: column;
+    font-size: 1.75rem;
 }
+
+.testimonials div {
+    margin: 16px;
+}
+
 .anim_sale{
+    /* this centers the text in the button in both the x and y axes */
     display: grid;
     align-items: center;
     text-align: center;
-    font-size: 1.2rem;
  
     /* This is necessary for the anim_sale absolute positioning to work relative
     to the containing, parent element, .mainText */
     position: absolute;
     right: 50px; 
     bottom: 100px;
-
+    
     width: 250px;
     height: 40px;
     border-radius: 20px;
@@ -152,10 +171,19 @@ article.mainText{
 
     border: solid;
     animation-name: none;
+
+    /* this media query stops the button overlapping the text, centers it, 
+    and gives it a bit of space to breathe with a margin */
+    @media (width <= 70rem){
+        z-index: 10;
+        position: static;
+        /* display: block; */
+        margin:  50px auto 50px auto;
+    }
     
 }
 .anim_sale:hover{
-    animation-name: blowup;
+    animation-name: button_wiggle;
     animation-duration: 1s;
     animation-iteration-count: infinite;
     animation-direction: alternate;
@@ -167,7 +195,7 @@ article.mainText{
     
 
 }
-@keyframes blowup{
+@keyframes button_wiggle{
     0%{
         transform: rotate(0deg);
         scale: 1;
@@ -186,13 +214,12 @@ article.mainText{
         scale: 1.2;
     }
 }
+/* 
 .pictures{
     position: relative;
-}
+} */
+
 .pictures img{
-    /* width: 500px; */
-    /* position: absolute; */
-    /* padding: 10px; */
 
     /* This code from w3schools (https://www.w3schools.com/css/css3_image_center.asp)
     centers the image; forces it to fit in the container; forces it to scale 
@@ -208,8 +235,7 @@ article.mainText{
 .imgAttrib{
     
     text-align: end;
-    font-size: 1rem;;
-    margin: 3px;
+    font-size: 1rem;
 }
 .imgDescr{
     color: var(--text-col);
@@ -218,15 +244,6 @@ article.mainText{
 #footer{
     grid-area: footer;
     text-align: end;
-    font-size: 1rem;
+    font-size: 1.3rem;
     padding: 10px;
-}
-.testimonials{
-    display:flex;
-    flex-direction: column;
-    font-size: 1.75rem;
-}
-.testimonials div {
-    /* color: red; */
-    margin: 20px;
 }
